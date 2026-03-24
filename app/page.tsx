@@ -4,9 +4,14 @@ import { AgentChat } from "@21st-sdk/react"
 import { useChat } from "@ai-sdk/react"
 import { useState } from "react"
 
-function ChatArea() {
-  const chat = createAgentChat({ agent: "my-agent", tokenUrl: "/api/an-token" })
-  const { messages, sendMessage, status, stop, error } = useChat({ chat })
+// CRÍTICO: createAgentChat FORA de qualquer componente React
+const agentChat = createAgentChat({ agent: "my-agent", tokenUrl: "/api/an-token" })
+
+function ChatArea({ chatKey }: { chatKey: number }) {
+  const { messages, sendMessage, status, stop, error } = useChat({
+    chat: agentChat,
+    id: String(chatKey),
+  })
 
   function handleSend(textOrObj: any) {
     const text = typeof textOrObj === "string"
@@ -148,7 +153,7 @@ export default function Page() {
         display: "flex", flexDirection: "column",
         minHeight: "calc(100vh - 210px)",
       }}>
-        <ChatArea key={chatKey} />
+        <ChatArea key={chatKey} chatKey={chatKey} />
       </div>
 
       {/* ── RODAPÉ ── */}
