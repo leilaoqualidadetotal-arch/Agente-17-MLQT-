@@ -1,3 +1,5 @@
+export const maxDuration = 60
+
 import { createTokenHandler } from "@21st-sdk/nextjs/server"
 
 export const maxDuration = 60
